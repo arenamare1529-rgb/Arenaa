@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AreNa
+  Carmen y Mariana
+  </title>
+  <style>
+    :root {
+      --rosa-claro: #F6D1D1;
+      --rosa-medio: #E39BAE;
+      --lila-suave: #B89CCF;
+      --lila-oscuro: #7E5A9B;
+      --blanco: #F9F6F6;
+    }
+
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--blanco);
+      color: var(--lila-oscuro);
+      padding: 2rem;
+      max-width: 960px;
+      margin: auto;
+    }
+
+    header {
+      background: var(--rosa-medio);
+      color: var(--blanco);
+      padding: 1rem 2rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .botones button {
+      background-color: var(--lila-oscuro);
+      color: var(--blanco);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transition: background-color 0.3s ease;
+    }
+
+    .botones button:hover {
+      background-color: var(--rosa-medio);
+      box-shadow: 0 5px 15px rgba(227, 155, 174, 0.7);
+    }
+
+    .album-container {
+      width: 100%;
+      min-height: 600px;
+      border: 2px solid var(--lila-suave);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(126, 90, 155, 0.3);
+      padding: 1rem 2rem;
+      background: var(--rosa-claro);
+      color: var(--lila-oscuro);
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    a {
+      color: var(--lila-oscuro);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .album-container {
+        min-height: 400px;
+        font-size: 1rem;
+        padding: 1rem;
+      }
+      iframe {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>AreNa - Álbumes y Más</h1>
+  </header>
+
+  <div class="botones" id="botones">
+    <!-- Estaciones con álbumes -->
+    <button data-type="album" data-id="1DpI2E4udUzeuk3UbhR0Qddc0tQE4CgHx">Otoño del 22</button>
+    <button data-type="album" data-id="13J8f_HNj1z8iGBttcunC4NXG0xSMGrHi">Primavera del 23</button>
+    <button data-type="album" data-id="1yoBi70bdkeS0Ss6EpR8Q-NCt_-CbFi76">Verano del 23</button>
+    <button data-type="album" data-id="1FYOI9Ac582glZTIoQfYtTlsOvawl2WvK">Otoño del 23</button>
+    <button data-type="album" data-id="15X7gUra-vuf1zKHOdpqeDFwHfnEP5Oj1">Invierno del 23-24</button>
+    <button data-type="album" data-id="1Kd1Dmd_lE5kG-Ti1cDRUpmj4GTNRt9-z">Primavera del 24</button>
+    <button data-type="album" data-id="1W1x36GhAsrLfjo-FdWRY62r_KUFp8-uG">Verano del 24</button>
+    <button data-type="album" data-id="1nkEzYSkwrjDe4l_5FNDuomWr85WVxBRK">Otoño del 24</button>
+    <button data-type="album" data-id="1W9GKjGTHUEqa6kRMfKqNZ8lvvt6-WXgf">Invierno del 24-25</button>
+    <button data-type="album" data-id="1zKXXdM6jt8xb7IxlbkwyXNaeWQG5CXUV">Primavera del 25</button>
+    <button data-type="album" data-id="1W1x36GhAsrLfjo-FdWRY62r_KUFp8-uG">Verano del 25</button>
+
+    <!-- Botones con texto o contenido especial -->
+    <button data-type="text" data-key="estaciones">Estaciones</button>
+    <button data-type="text" data-key="cumpleaños">Cumpleaños</button>
+    <button data-type="text" data-key="para-carmen">Para Carmen:</button>
+    <button data-type="text" data-key="playlist">Playlist</button>
+    <button data-type="text" data-key="contactos">Contactos</button>
+  </div>
+
+  <div class="album-container" id="albumContainer">
+    <p style="text-align:center; padding-top: 2rem; color: var(--lila-suave); font-size: 1.1rem;">
+      Verano del 22
+
+Recuerdo el día que conocí a Carmen. Un atardecer bonito, café frío y crema batida. Fue de las primeras veces que nos reímos juntas, parecíamos loquitas, todos nos miraban raro pero solo ella y yo sabíamos.
+    </p>
+  </div>
+
+<script>
+  const buttons = document.querySelectorAll('#botones button');
+  const albumContainer = document.getElementById('albumContainer');
+
+  const textos = {
+    'estaciones': `Ya lo he dicho muchas veces, pero las estaciones son más agradables y bonitas porque estás aquí, mi días y mi vida cambiaron gracias a tí, gracias por llegar a mi vida, por quererme y por ser tú, mi Carmen.`,
+    'cumpleaños': `Carmen - 29 de enero<br>Mariana - 15 de febrero`,
+    'para-carmen': `Con todo el cariño y amor del mundo, Marianita<br><br>Especialmente pensando en tí y para tí.`,
+    'playlist': `
+      <p>Playlist 1:</p>
+      <iframe src="https://open.spotify.com/embed/playlist/0l0iEAKA6TEMYTyOSHUfLm" width="100%" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+      <p>Playlist 2:</p>
+      <iframe src="https://open.spotify.com/embed/playlist/2weDhSbMRvdnZIPSgmLbF5" width="100%" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+    `,
+    'contactos': `
+      <p>Síguenos en Instagram:</p>
+      <a href="https://www.instagram.com/vidade.are.na" target="_blank" rel="noopener noreferrer">
+        https://www.instagram.com/vidade.are.na
+      </a>
+      <br><br>
+      <iframe src="https://www.instagram.com/vidade.are.na/embed" width="100%" height="400" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+      <p style="font-size: 0.9rem; color: var(--lila-suave); margin-top: 1rem;">
+        *Si el embed no carga, haz clic en el enlace para visitar el Instagram.
+      </p>
+    `
+  };
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-type');
+      if(type === 'album'){
+        const folderId = btn.getAttribute('data-id');
+        albumContainer.innerHTML = `<iframe src="https://drive.google.com/embeddedfolderview?id=${folderId}#grid" allowfullscreen></iframe>`;
+      } else if(type === 'text'){
+        const key = btn.getAttribute('data-key');
+        albumContainer.innerHTML = textos[key] || '<p>Contenido no disponible.</p>';
+      }
+      albumContainer.scrollIntoView({behavior: 'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
